@@ -1,0 +1,28 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Town Docs",
+  "colors": {
+    "primary": "#16A34A"
+  },
+  "navigation": {
+    "pages": [
+      "index",
+      {
+        "group": "Building and Plots",
+        "pages": [
+          "building-and-plots/building-guide",
+          "building-and-plots/wiring-guide"
+        ]
+      },
+      {
+        "group": "Game Content",
+        "pages": [
+          "game-content/maps",
+          "game-content/weapons",
+          "game-content/commands"
+        ]
+      }
+    ]
+  }
+}

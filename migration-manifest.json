@@ -1,0 +1,82 @@
+[
+  {
+    "source_url": "/",
+    "source_title": "Home",
+    "source_sidebar_label": "Home",
+    "nav_section": "(top level)",
+    "source_file": "README.md",
+    "converted_file": "index.mdx",
+    "status": "done",
+    "notes": "frontmatter not carried over: cover, coverY, coverHeight, layout"
+  },
+  {
+    "source_url": "/building-and-plots/building-guide",
+    "source_title": "Building guide",
+    "source_sidebar_label": "Building guide",
+    "nav_section": "Building And Plots",
+    "source_file": "building-and-plots/building-guide.md",
+    "converted_file": "building-and-plots/building-guide.mdx",
+    "status": "done",
+    "notes": "frontmatter not carried over: cover, coverY, coverHeight, tags, layout"
+  },
+  {
+    "source_url": "/building-and-plots/wiring-guide",
+    "source_title": "Wiring guide",
+    "source_sidebar_label": "Wiring guide",
+    "nav_section": "Building And Plots",
+    "source_file": "building-and-plots/wiring-guide.md",
+    "converted_file": "building-and-plots/wiring-guide.mdx",
+    "status": "done",
+    "notes": "frontmatter not carried over: cover, coverY, tags, layout, metaLinks"
+  },
+  {
+    "source_url": "/game-content/maps",
+    "source_title": "Maps",
+    "source_sidebar_label": "Maps",
+    "nav_section": "Game Content",
+    "source_file": "game-content/maps.md",
+    "converted_file": "game-content/maps.mdx",
+    "status": "done",
+    "notes": "frontmatter not carried over: cover, coverY, tags, layout"
+  },
+  {
+    "source_url": "/game-content/weapons",
+    "source_title": "Vehicles",
+    "source_sidebar_label": "Vehicles",
+    "nav_section": "Game Content",
+    "source_file": "game-content/weapons.md",
+    "converted_file": "game-content/weapons.mdx",
+    "status": "done",
+    "notes": "frontmatter not carried over: cover, coverY, coverHeight, tags, layout"
+  },
+  {
+    "source_url": "/game-content/commands",
+    "source_title": "Commands",
+    "source_sidebar_label": "Commands",
+    "nav_section": "Game Content",
+    "source_file": "game-content/commands.md",
+    "converted_file": "game-content/commands.mdx",
+    "status": "done",
+    "notes": "frontmatter not carried over: tags, layout"
+  },
+  {
+    "source_url": null,
+    "source_title": "building-tools-command-note.md",
+    "source_sidebar_label": null,
+    "nav_section": "(include)",
+    "source_file": ".gitbook/includes/building-tools-command-note.md",
+    "converted_file": null,
+    "status": "excluded",
+    "notes": "reusable-content include that no page references via {% include %}; would publish as an orphan page"
+  },
+  {
+    "source_url": null,
+    "source_title": "use-playback-speed-responsi....md",
+    "source_sidebar_label": null,
+    "nav_section": "(include)",
+    "source_file": ".gitbook/includes/use-playback-speed-responsi....md",
+    "converted_file": null,
+    "status": "excluded",
+    "notes": "reusable-content include that no page references via {% include %}; would publish as an orphan page"
+  }
+]
