@@ -1,9 +1,9 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "willow",
   "name": "Town Docs",
   "colors": {
-    "primary": "#16A34A"
+    "primary": "#1662A3"
   },
   "navigation": {
     "pages": [
@@ -24,5 +24,46 @@
         ]
       }
     ]
+  },
+  "background": {
+    "decoration": "grid"
+  },
+  "logo": {
+    "light": "/images/towniconblack.png",
+    "dark": "/images/towniconwhite.png"
+  },
+  "favicon": {
+    "light": "/images/towniconblack.png",
+    "dark": "/images/towniconwhite.png"
+  },
+  "navbar": {
+    "primary": {
+      "type": "discord",
+      "href": "https://discord.gg/hapless"
+    }
+  },
+  "banner": {
+    "content": "I am still working on the documentation. There is a lot missing",
+    "dismissible": true,
+    "type": "warning"
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "grok",
+      "aistudio",
+      "download-pdf",
+      "view",
+      "assistant"
+    ],
+    "display": "header"
+  },
+  "errors": {
+    "404": {
+      "redirect": true
+    }
   }
 }
