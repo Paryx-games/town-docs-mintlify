@@ -50,14 +50,14 @@
   "contextual": {
     "options": [
       "copy",
+      "assistant",
+      "view",
+      "download-pdf",
       "chatgpt",
       "claude",
       "perplexity",
       "grok",
-      "aistudio",
-      "download-pdf",
-      "view",
-      "assistant"
+      "aistudio"
     ],
     "display": "header"
   },
