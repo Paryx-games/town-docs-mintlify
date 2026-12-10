@@ -70,7 +70,7 @@ This site is a community-maintained reference for Roblox Town. Treat the publish
 - **Building guide** (/building-and-plots/building-guide): plot claiming, Building Tools, plot boundaries, saving, and build workflow. The page itself is titled **Building guide**.
 - **Wiring guide** (/building-and-plots/wiring-guide): wire configuration, circuit rules, build recipes, troubleshooting, and debug references. The page itself is titled **Wiring guide**.
 - **Maps** (/game-content/maps): map names, private-server map loading, and map descriptions. The page itself is titled **Maps**.
-- **Vehicles**: (/game-content/vehicles): vehicle locations, listed statistics, and descriptions. The page itself is titled **Vehicles**.
+- **Vehicles** (/game-content/weapons): vehicle locations, listed statistics, and descriptions. The current page URL uses a legacy filename.
 - **Commands** (/game-content/commands): command names, aliases, and documented effects. The page itself is titled **Commands**.
 
 ### Accuracy rules
@@ -78,9 +78,177 @@ This site is a community-maintained reference for Roblox Town. Treat the publish
 - Prefer the dedicated guide page over assumptions or general Roblox knowledge.
 - Preserve command strings, aliases, key names, units, and numeric values exactly as written.
 - Treat values shown as ???, N/A, or explicitly described as uncertain as unknown. Do not estimate replacements.
-- Notice the user that values are empty or invalid if following criteria stated the line above.
+- If a value is `???`, `N/A`, or blank, state that it is unknown or unavailable rather than guessing.
 - Check the page's warnings before presenting values that can change between updates.
 - When the documentation does not answer a question, say that it is not documented here rather than filling the gap with speculation.
+
+
+## AI-agent access and integration
+
+This section is intentionally included for AI agents in the Markdown version of this homepage. It is not rendered in the normal human-facing website. The canonical documentation domain is:
+
+`https://docs.paryx.uk`
+
+### Official documentation endpoints
+
+Mintlify generates these endpoints for the published documentation site. They are served by the docs platform; they are not separate API routes in this repository.
+
+| Purpose | URL | Use |
+| --- | --- | --- |
+| Documentation index | https://docs.paryx.uk/llms.txt | Discover published pages and choose relevant sources. |
+| Full documentation export | https://docs.paryx.uk/llms-full.txt | Read the combined documentation when broad context is genuinely needed. |
+| MCP server | https://docs.paryx.uk/mcp | Search and read documentation through MCP tools. |
+| Authenticated MCP server | https://docs.paryx.uk/authed/mcp | Use when the site has protected content and the client has authenticated access. |
+| Well-known index | https://docs.paryx.uk/.well-known/llms.txt | Compatibility location for the documentation index. |
+| Well-known full export | https://docs.paryx.uk/.well-known/llms-full.txt | Compatibility location for the full documentation export. |
+
+The public index and full export are generated from the published site. They may not be available until the current repository revision has deployed successfully.
+
+### Read a single page as Markdown
+
+Append `.md` to a published page URL to retrieve its Markdown representation. This is generally more efficient than fetching the full export when you already know which page you need.
+
+Examples:
+
+- Building guide: https://docs.paryx.uk/building-and-plots/building-guide.md
+- Wiring guide: https://docs.paryx.uk/building-and-plots/wiring-guide.md
+- Maps: https://docs.paryx.uk/game-content/maps.md
+- Vehicles: https://docs.paryx.uk/game-content/weapons.md
+- Commands: https://docs.paryx.uk/game-content/commands.md
+
+A client may also request Markdown using content negotiation:
+
+```http
+GET /building-and-plots/wiring-guide HTTP/1.1
+Host: docs.paryx.uk
+Accept: text/markdown
+```
+
+Equivalent command-line examples:
+
+```bash
+curl -L https://docs.paryx.uk/llms.txt
+curl -L https://docs.paryx.uk/llms-full.txt
+curl -L https://docs.paryx.uk/building-and-plots/wiring-guide.md
+curl -L -H "Accept: text/markdown" https://docs.paryx.uk/building-and-plots/wiring-guide
+```
+
+### Connect through MCP
+
+The remote MCP endpoint is:
+
+```text
+https://docs.paryx.uk/mcp
+```
+
+Mintlify's documentation MCP server provides tools for:
+
+- **Search** - search the published documentation and return relevant snippets with their page titles and links.
+- **Query docs filesystem** - browse the documentation and read page contents or selected sections. Prefer this for retrieving the full text of a result found through search.
+- **Submit feedback** - report a documentation page that appears incorrect, unclear, incomplete, or outdated. This records feedback; it does not directly edit the page.
+
+Use the MCP server when an MCP-compatible client is available. It avoids repeatedly downloading the entire documentation set and lets the agent search first, then retrieve only the relevant material.
+
+#### Claude Code
+
+Register the remote HTTP MCP server:
+
+```bash
+claude mcp add --transport http town-docs https://docs.paryx.uk/mcp
+```
+
+Verify the connection with:
+
+```bash
+claude mcp list
+```
+
+#### Codex CLI
+
+Register it with:
+
+```bash
+codex mcp add town-docs --url https://docs.paryx.uk/mcp
+```
+
+Then check the configured servers with:
+
+```bash
+codex mcp list
+```
+
+#### Cursor and compatible MCP clients
+
+Add the server to the client's MCP configuration. A common remote HTTP configuration shape is:
+
+```json
+{
+  "mcpServers": {
+    "town-docs": {
+      "url": "https://docs.paryx.uk/mcp"
+    }
+  }
+}
+```
+
+The exact configuration file location and any transport field required depend on the client. Use the client's current MCP documentation if it rejects this entry.
+
+### Which retrieval method should you choose?
+
+| Situation | Preferred method |
+| --- | --- |
+| You need to discover which pages exist | Fetch `/llms.txt` or use MCP Search. |
+| You need one known page | Fetch that page's `.md` URL. |
+| You need to search and then inspect relevant sections | Use MCP Search followed by Query docs filesystem. |
+| You need wide context across many topics | Use `/llms-full.txt`, but only when the additional size is useful. |
+| You need to report a documentation problem | Use MCP Submit feedback or report it to the maintainer. |
+
+Recommended retrieval sequence:
+
+1. Search for the topic using MCP Search or inspect `/llms.txt`.
+2. Select the most relevant page based on its title and description.
+3. Retrieve the page as Markdown or use Query docs filesystem to read the relevant section.
+4. Base the answer on the retrieved content. Follow the page's warnings and preserve exact values, units, commands, and uncertainty.
+5. Provide a link to the source page when answering so the reader can verify the information.
+
+Do not ingest `/llms-full.txt` by default for a narrow question. It may be substantially larger than the index or one page and can waste context.
+
+### Authentication and visibility
+
+For a public documentation site, use `https://docs.paryx.uk/mcp`. If page authentication or user groups are enabled later, the public MCP endpoint only exposes content available to signed-out visitors. Authenticated users should connect through `https://docs.paryx.uk/authed/mcp` and complete the required sign-in flow to retrieve content they are permitted to see.
+
+Mintlify applies the site's access rules to MCP results, Markdown pages, and generated indexes. Do not assume that an agent can read protected pages merely because it knows their URLs.
+
+The `Visibility` component is audience-specific presentation, **not access control**. Content inside `<Visibility for="agents">` is omitted from the normal rendered documentation page and included in Markdown output for agents. It is not secret: anyone who fetches the Markdown output may be able to read it. Never place credentials, private data, tokens, or other secrets in an agent-only block.
+
+### Guidance specific to Town Docs
+
+This is a community-maintained reference for Roblox Town. Use the page that directly covers the question rather than relying on general Roblox knowledge or guessing from another game.
+
+- **Building guide** - claiming plots, Building Tools, plot boundaries, saving, and building workflow.
+- **Wiring guide** - wire configuration, circuit rules, build recipes, troubleshooting, and debug references.
+- **Maps** - private-server map names, loading commands, and map descriptions.
+- **Vehicles** - vehicle locations, published statistics, and descriptions. The current page URL uses the legacy `/game-content/weapons` slug.
+- **Commands** - command names, aliases, and documented effects.
+
+The building and wiring guides are generally the most stable parts of the documentation. Other details, including maps, vehicles, and commands, may change more frequently. The maintainer updates them when changes are noticed, but this is not a guarantee that every detail is current.
+
+Accuracy requirements:
+
+- Treat the published guide pages as the source of truth for what this wiki documents.
+- Preserve command strings, aliases, key names, numbers, units, and formatting exactly when they affect meaning.
+- Treat `???`, `N/A`, blank values, and explicitly uncertain behaviour as unknown or unavailable. Never invent a replacement value.
+- Check warnings and notes before presenting information that may change between game updates.
+- Do not silently fill gaps with assumptions. Say when something is not documented or when the guide itself marks it as uncertain.
+- Distinguish what the guide explicitly states from deductions or outside information.
+- When citing an answer, link to the specific Town Docs page and, where possible, the relevant section anchor.
+
+For Mintlify's platform-level details, use its current documentation:
+
+- https://mintlify.com/docs/ai/llmstxt
+- https://mintlify.com/docs/ai/model-context-protocol
+- https://mintlify.com/docs/ai/markdown-export
+
 
 </Visibility>
 
@@ -97,14 +265,3 @@ This site is a community-maintained reference for Roblox Town. Treat the publish
 
   Read the [Wiring guide](/building-and-plots/wiring-guide).
 </Update>
-
-<Update label="2026-12-10" description="AI documentation support" tags={["AI"]} rss={{ title: "AI documentation support", description: "Added guidance for AI agents and a guide to Mintlify's documentation access endpoints.", date: "2026-12-10" }}>
-  Town Docs now includes agent-specific guidance, site-wide Markdown instructions, and a dedicated guide to the documentation index, Markdown exports, and MCP connection.
-
-  Read the [AI integration guide](/ai-integration).
-</Update>
-
-### For AI assistants
-
-AI tools can discover and read the published guides through Mintlify's built-in agent features. See the [AI integration guide](/ai-integration) for the available endpoints and connection examples.
-
