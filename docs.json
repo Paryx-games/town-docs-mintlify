@@ -49,6 +49,9 @@
       "href": "/building-and-plots/wiring-guide"
     }
   },
+  "markdown": {
+    "instructions": "This is a community-maintained reference for Roblox Town. Treat the published documentation as the source of truth, not general Roblox assumptions. The documentation may be incomplete or out of date. Preserve command strings, aliases, key names, units, and numeric values exactly as written. Treat values marked ???, N/A, or explicitly uncertain as unknown; never estimate replacements. Check page warnings before presenting values that may change between updates. If the documentation does not answer a question, say that the information is not documented here rather than inventing it."
+  },
   "banner": {
     "content": "I am still working on the documentation. There is a lot missing",
     "dismissible": true,
