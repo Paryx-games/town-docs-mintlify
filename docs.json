@@ -37,9 +37,16 @@
     "dark": "/images/towniconwhite.png"
   },
   "navbar": {
+    "links": [
+      {
+        "type": "discord",
+        "href": "https://discord.gg/hapless"
+      }
+    ],
     "primary": {
-      "type": "discord",
-      "href": "https://discord.gg/hapless"
+      "type": "button",
+      "label": "Start building",
+      "href": "/building-and-plots/wiring-guide"
     }
   },
   "banner": {
