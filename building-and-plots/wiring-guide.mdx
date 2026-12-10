@@ -70,7 +70,7 @@ Select every circuit part and press `Shift + G`. See the command index to apply 
 
 </Steps>
 
-Editing a circuit? Remove its wiring first, make your changes, then apply it again.
+Editing a circuit? Remove its wiring first (`!uwc`), make your changes, then rewire it. (`!wc`)
 
 See the [Wiring commands](/game-content/commands#wiring-commands) and [Building and plot commands](/game-content/commands#building-and-plot-commands). Spawn Building Tools with `!bt` or `!btools`, then start with the [Building guide](/building-and-plots/building-guide).
 
@@ -119,7 +119,9 @@ Every Main Game wire at a glance. Details for each one are in the sections below
 
 Use these wires to create doors, moving platforms, and animated objects. Activating the group moves the part from Start to End. Deactivating it returns the part to Start.
 
-<table><thead><tr><th width="90">Wire (R1)</th><th>Name</th><th>Use</th><th>Settings</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>Start position</strong></td><td>Sets where the part begins.</td><td><strong>R2:</strong> seconds to reach the end. <strong>Img:</strong> activation sound.</td></tr><tr><td><strong>2</strong></td><td><strong>End position</strong></td><td>Sets where the part ends.</td><td><strong>R2:</strong> seconds to return. <strong>Img:</strong> deactivation sound.</td></tr><tr><td><strong>11</strong></td><td><strong>Easing style</strong></td><td>Changes the movement curve. Needs wires 1 and 2 in the same group.</td><td><strong>R2:</strong> <code>1</code> Linear (default), <code>2</code> Sine, <code>3</code> Quadratic, <code>4</code> Cubic, <code>5</code> Quartic, <code>6</code> Quintic, <code>7</code> Exponential, <code>8</code> Circular, <code>9</code> Bounce, <code>10</code> Elastic, <code>11</code> Back. <strong>Img:</strong> when it applies (see below).</td></tr><tr><td><strong>12</strong></td><td><strong>Easing direction</strong></td><td>Controls where the easing applies. Optional.</td><td><strong>R2:</strong> <code>1</code> In, <code>2</code> Out, <code>3</code> InOut. <strong>Img:</strong> when it applies (see below).</td></tr></tbody></table>
+<table><thead><tr><th width="90">Wire (R1)</th><th>Name</th><th>Use</th><th>Settings</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>Start position</strong></td><td>Sets where the part begins.</td><td><strong>R2:</strong> seconds to return to Start. <strong>Img:</strong> activation sound.</td></tr><tr><td><strong>2</strong></td><td><strong>End position</strong></td><td>Sets where the part ends.</td><td><strong>R2:</strong> seconds to reach End. <strong>Img:</strong> deactivation sound.</td></tr><tr><td><strong>11</strong></td><td><strong>Easing style</strong></td><td>Changes the movement curve. Needs wires 1 and 2 in the same group.</td><td><strong>R2:</strong> <code>1</code> Linear (default), <code>2</code> Sine, <code>3</code> Quadratic, <code>4</code> Cubic, <code>5</code> Quartic, <code>6</code> Quintic, <code>7</code> Exponential, <code>8</code> Circular, <code>9</code> Bounce, <code>10</code> Elastic, <code>11</code> Back. <strong>Img:</strong> when it applies (see below).</td></tr><tr><td><strong>12</strong></td><td><strong>Easing direction</strong></td><td>Controls where the easing applies. Optional.</td><td><strong>R2:</strong> <code>1</code> In, <code>2</code> Out, <code>3</code> InOut. <strong>Img:</strong> when it applies (see below).</td></tr></tbody></table>
+
+For example, wire **2** with **R2** `0.5` reaches End in `0.5` seconds. Wire **1** with **R2** `5` returns to Start in `5` seconds.
 
 For wires **11** and **12**, **Img** chooses when the setting applies: `0` or blank for activation and deactivation, `1` for deactivation only, `2` for activation only.
 
@@ -409,10 +411,8 @@ Wire not doing anything? Check these in order:
 
 ## Known gaps
 
-* Chorus rate and mix ranges may be reversed. The update notes list rate as `0` to `1` and mix as `0` to `20`, which is the opposite of how Roblox defines them.
-* Multi-Bitwise Mode (logic gate Img `1`) only has its setup rules documented. How it picks the operation and maps inputs to outputs is not explained.
-* Wire Interruption Mode (force gate Img `1`) does not define what counts as an interruption.
-* Wire 1 and 2 **R2** is unconfirmed. This guide says Start's R2 is the time to reach the end and End's R2 is the time to return. The Fandom wiki says the reverse.
+* **Chorus:** the rate and mix ranges may be reversed. The update notes list rate as `0` to `1` and mix as `0` to `20`, opposite to Roblox's definitions.
+* **Multi-Bitwise Mode:** the setup rules are known, but the operation selection and input-to-output mapping are not documented.
 
 ---
 

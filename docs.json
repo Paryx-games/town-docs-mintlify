@@ -7,7 +7,7 @@
   },
   "navigation": {
     "pages": [
-      "index",
+      "home",
       {
         "group": "Building and Plots",
         "pages": [
