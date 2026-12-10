@@ -45,7 +45,7 @@
   "banner": {
     "content": "I am still working on the documentation. There is a lot missing",
     "dismissible": true,
-    "type": "warning"
+    "type": "info"
   },
   "contextual": {
     "options": [
