@@ -22,6 +22,12 @@
           "game-content/weapons",
           "game-content/commands"
         ]
+      },
+      {
+        "group": "AI & Agents",
+        "pages": [
+          "ai-integration"
+        ]
       }
     ]
   },
