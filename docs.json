@@ -40,7 +40,12 @@
     "links": [
       {
         "type": "discord",
-        "href": "https://discord.gg/hapless"
+        "href": "https://discord.gg/hapless",
+        "label": "Discord"
+      },
+      {
+        "href": "https://ko-fi.com/paryx",
+        "label": "Support me"
       }
     ],
     "primary": {
