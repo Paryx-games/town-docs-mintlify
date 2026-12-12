@@ -49,9 +49,8 @@
       }
     ],
     "primary": {
-      "type": "button",
-      "label": "Start building",
-      "href": "/building-and-plots/wiring-guide"
+      "type": "github",
+      "href": "https://github.com/Paryx-games/town-docs-mintlify"
     }
   },
   "markdown": {
