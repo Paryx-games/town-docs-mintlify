@@ -57,7 +57,7 @@ Use the F3X Texture Tool on **any face** of the part. It does not have to be the
 </Step>
 
 <Step title="Add a part">
-  Add a **part** (any size, it doesn't matter) to your plot. This will become a **wire** later on.
+  Add a **part** (any size, it doesn't matter) to your plot. This will become a **wire** later on.
 </Step>
 
 <Step title="Configure the wire">
@@ -335,7 +335,7 @@ Put **Interact seat (18)** directly on the seat. Any other part or wire in the s
 
 Everything in this section only works in the debug game: [Game - Roblox](https://www.roblox.com/games/6652350934/town-debug)
 
-Wires **15 to 19**, plus wire **14** with Img `4` to `6`, are available here. Everything from [Main Game](/building-and-plots/wiring-guide#main-game) also works in debug. Features move to the main game over time, so check the latest update notes. This section reflects the 12/03/26 debug update.
+Wires **15 to 20** and **500**, plus wire **14** with Img `4` to `6`, are available here. Everything from [Main Game](/building-and-plots/wiring-guide#main-game) also works in debug. Features move to the main game over time, so check the latest update notes. This section reflects the 12/07/26 debug update.
 
 ### Debug cheat sheet
 
@@ -347,18 +347,55 @@ Every debug-only wire at a glance. Details for each one are in the sections belo
 | **15**    | Sound effects      | Audio    | Img effect, R2/O1/O2              |
 | **16**    | Effect priority    | Audio    | R2 priority                       |
 | **17**    | Seated             | Trigger  | R2 mode, on the seat itself       |
-| **18**    | Interact seat      | Trigger  | On the seat itself, no R2         |
+| **18** | Interact seat | Trigger | On the seat itself, Img mode `0` to `2` |
 | **19**    | Toggler            | Other    | R2 `1` or `2`                     |
+| **20** | Alarm | Trigger | Img mode, R2 time, O1 start state |
+| **500** | Health modification | Other | Img mode `0` to `2`, R2 amount |
+
+---
+
+### General changes
+
+Since the 12/07/26 update:
+
+- Invisible parts (transparency above 1) with no collision are no longer counted when working out wiring travel bounds. This does not apply if the part has anything on it, such as a decal or texture that is not invisible, a light or a particle emitter.
+- Plot bounds checking is now correctly disabled in private servers.
 
 ---
 
 ### Triggers
 
-<table><thead><tr><th width="90">Wire (R1)</th><th>Name</th><th>Use</th><th>Settings</th></tr></thead><tbody><tr><td><strong>17</strong></td><td><strong>Seated</strong></td><td>Activates when a player sits or leaves a seat. Apply it directly to the seat.</td><td><strong>R2:</strong> <code>1</code> sits, <code>2</code> leaves, <code>3</code> either.</td></tr><tr><td><strong>18</strong></td><td><strong>Interact seat</strong></td><td>Makes every other part and wire in the seat's group interactable. Interacting sits you in the seat. Apply it directly to the seat. It does not send a signal.</td><td>R2 is not used.</td></tr></tbody></table>
-
-With wire 18, if you hover over another seat in the same group and interact, you sit in that seat instead. The seat with wire 18 is the fallback. This only applies to seats.
+<table><thead><tr><th width="90">Wire (R1)</th><th>Name</th><th>Use</th><th>Settings</th></tr></thead><tbody><tr><td><strong>17</strong></td><td><strong>Seated</strong></td><td>Activates when a player sits or leaves a seat. Apply it directly to the seat.</td><td><strong>R2:</strong> <code>1</code> sits, <code>2</code> leaves, <code>3</code> either.</td></tr><tr><td><strong>18</strong></td><td><strong>Interact seat</strong></td><td>Makes every other part and wire in the seat's group interactable. Apply it directly to the seat. It does not send a signal.</td><td><strong>Img:</strong> <code>0</code> or blank normal, <code>1</code> sit in place, <code>2</code> platform stand (see below). R2 is not used.</td></tr><tr><td><strong>20</strong></td><td><strong>Alarm</strong></td><td>Sends a signal to the senders in its wire when the time reaches a set value.</td><td><strong>Img:</strong> <code>0</code> or blank whole day, <code>1</code> across an hour, <code>2</code> ticks per second. <strong>R2:</strong> the time or rate. <strong>O1:</strong> <code>1</code> starts disabled. See below.</td></tr></tbody></table>
 
 Since the 12/03/26 update, wires 17 to 19 move along with the non-wire parts in their group.
+
+#### Interact seat modes (wire 18)
+
+| Img | Mode | What it does |
+| --- | --- | --- |
+| `0` or blank | Normal | Works as before. The wire's group must contain a seat. Interacting sits you in the seat. |
+| `1` | Sit in place | Sits the player where they are. They are then at the mercy of physics. |
+| `2` | Platform stand | Platform stands the player. They are then at the mercy of physics. |
+
+With Img `0`, if you hover over another seat in the same group and interact, you sit in that seat instead. The seat with wire 18 is the fallback. This only applies to seats.
+
+#### Alarm (wire 20)
+
+An alarm fires when the time hits a value you set, and it sends a signal to the senders in its wire. Decimals work in every setting below.
+
+<Note>
+  An alarm disables manual input. You can also toggle it by sending a boolean signal (positive or negative) into its wire. The most recent input takes priority.
+</Note>
+
+| Img | Mode | R2 |
+| --- | --- | --- |
+| `0` or blank | Whole day | The hour to go off at. |
+| `1` | Across an hour | The minute to go off at. |
+| `2` | Ticks per second | How many times it fires in a second, capped at the rate Roblox ticks at. This is a loop you can toggle. |
+
+Set **O1** to `1` to start the alarm disabled.
+
+Midnight is `24`, not `0`. Roblox makes that awkward, sorry.
 
 ---
 
@@ -391,9 +428,23 @@ Since the 12/03/26 update, wires 17 to 19 move along with the non-wire parts in 
 
 ### Other
 
-<table><thead><tr><th width="90">Wire (R1)</th><th>Name</th><th>Use</th><th>Settings</th></tr></thead><tbody><tr><td><strong>19</strong></td><td><strong>Toggler</strong></td><td>Switches lights and particle emitters.</td><td><strong>R2:</strong> <code>1</code> starts off, <code>2</code> starts on.</td></tr></tbody></table>
+<table><thead><tr><th width="90">Wire (R1)</th><th>Name</th><th>Use</th><th>Settings</th></tr></thead><tbody><tr><td><strong>19</strong></td><td><strong>Toggler</strong></td><td>Switches lights and particle emitters.</td><td><strong>R2:</strong> <code>1</code> starts off, <code>2</code> starts on.</td></tr><tr><td><strong>500</strong></td><td><strong>Health modification</strong></td><td>Adds, subtracts or sets health and max health.</td><td><strong>Img:</strong> <code>0</code> or blank healing, <code>1</code> damage, <code>2</code> max health. <strong>R2:</strong> the amount. <strong>O1:</strong> <code>1</code> bypasses passive (damage only).</td></tr></tbody></table>
 
 The toggler affects **all** light types and particle emitters. Mode `1` is normal and starts disabled. Mode `2` is inverted and starts enabled.
+
+#### Health modification (wire 500)
+
+<Warning>
+  Wire 500 is locked to private server staff, set with `!admin`. Staff set with `:staff` does not count. To work on contact, its wire must contain a touch gate. The touch gate does not have to be on the same part.
+</Warning>
+
+The number is offset to 500 because this wire is a special case in its own right.
+
+| Img | Mode | Settings |
+| --- | --- | --- |
+| `0` or blank | Healing | **R2:** how much to heal. |
+| `1` | Damage | **R2:** how much damage to deal. **O1:** `1` bypasses passive. |
+| `2` | Max health | **R2:** how much max health to have. |
 
 ---
 
@@ -417,6 +468,7 @@ Wire not doing anything? Check these in order:
 
 * **Chorus:** the rate and mix ranges may be reversed. The update notes list rate as `0` to `1` and mix as `0` to `20`, opposite to Roblox's definitions.
 * **Multi-Bitwise Mode:** the setup rules are known, but the operation selection and input-to-output mapping are not documented.
+* **Alarm:** the update notes do not say which clock the alarm follows, so test it in your plot before relying on a time.
 
 ---
 
